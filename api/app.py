@@ -1,13 +1,23 @@
 from pathlib import Path
 import sqlite3
 
-from flask import Flask, jsonify, send_from_directory, request
+from flask import (
+    Flask,
+    jsonify,
+    send_from_directory,
+    request
+)
 from flask_cors import CORS
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DATABASE_PATH = PROJECT_ROOT / "iq_questions.db"
+
+FRONTEND_DIR = (
+    PROJECT_ROOT
+    / "frontend"
+)
 
 QUESTIONS_IMAGE_DIR = (
     PROJECT_ROOT
@@ -16,18 +26,31 @@ QUESTIONS_IMAGE_DIR = (
 )
 
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder=str(FRONTEND_DIR),
+    static_url_path=""
+)
 
 CORS(app)
 
 
 def get_connection():
-    connection = sqlite3.connect(DATABASE_PATH)
-    connection.row_factory = sqlite3.Row
+    connection = sqlite3.connect(
+        DATABASE_PATH
+    )
+
+    connection.row_factory = (
+        sqlite3.Row
+    )
+
     return connection
 
 
-def serialize_options(connection, question_id):
+def serialize_options(
+    connection,
+    question_id
+):
 
     option_rows = connection.execute(
         """
@@ -50,37 +73,72 @@ def serialize_options(connection, question_id):
 
         options.append(
             {
-                "id": option["id"],
-                "label": option["label"],
-                "text": option["text"],
-                "image_path": option["image_path"],
-                "original_order": option["original_order"],
+                "id":
+                    option["id"],
+
+                "label":
+                    option["label"],
+
+                "text":
+                    option["text"],
+
+                "image_path":
+                    option["image_path"],
+
+                "original_order":
+                    option["original_order"],
             }
         )
 
     return options
 
 
-def serialize_question(connection, question):
+def serialize_question(
+    connection,
+    question
+):
 
     return {
-        "id": question["id"],
-        "question_number": question["question_number"],
-        "question_text": question["question_text"],
-        "question_type": question["question_type"],
-        "correct_answer": question["correct_answer"],
-        "question_image": question["question_image"],
-        "source_file": question["source_file"],
-        "source_page": question["source_page"],
-        "original_order": question["original_order"],
-        "needs_review": bool(
-            question["needs_review"]
-        ),
-        "review_reason": question["review_reason"],
-        "options": serialize_options(
-            connection,
-            question["id"]
-        ),
+        "id":
+            question["id"],
+
+        "question_number":
+            question["question_number"],
+
+        "question_text":
+            question["question_text"],
+
+        "question_type":
+            question["question_type"],
+
+        "correct_answer":
+            question["correct_answer"],
+
+        "question_image":
+            question["question_image"],
+
+        "source_file":
+            question["source_file"],
+
+        "source_page":
+            question["source_page"],
+
+        "original_order":
+            question["original_order"],
+
+        "needs_review":
+            bool(
+                question["needs_review"]
+            ),
+
+        "review_reason":
+            question["review_reason"],
+
+        "options":
+            serialize_options(
+                connection,
+                question["id"]
+            ),
     }
 
 
@@ -139,7 +197,9 @@ def get_questions():
             {
                 "error":
                     "Questions could not be loaded.",
-                "details": str(error),
+
+                "details":
+                    str(error),
             }
         ), 500
 
@@ -149,8 +209,12 @@ def get_questions():
             connection.close()
 
 
-@app.get("/questions/<int:question_id>")
-def get_question(question_id):
+@app.get(
+    "/questions/<int:question_id>"
+)
+def get_question(
+    question_id
+):
 
     connection = None
 
@@ -208,7 +272,9 @@ def get_question(question_id):
             {
                 "error":
                     "Question could not be loaded.",
-                "details": str(error),
+
+                "details":
+                    str(error),
             }
         ), 500
 
@@ -301,7 +367,9 @@ def submit_quiz():
 
                 continue
 
-            if question_id in processed_question_ids:
+            if question_id in (
+                processed_question_ids
+            ):
                 continue
 
             processed_question_ids.add(
@@ -374,7 +442,10 @@ def submit_quiz():
             0
         )
 
-        if calculated_unanswered > unanswered:
+        if (
+            calculated_unanswered
+            > unanswered
+        ):
 
             unanswered = (
                 calculated_unanswered
@@ -394,12 +465,23 @@ def submit_quiz():
 
         return jsonify(
             {
-                "score": correct,
-                "total": total,
-                "correct": correct,
-                "wrong": wrong,
-                "unanswered": unanswered,
-                "percentage": percentage,
+                "score":
+                    correct,
+
+                "total":
+                    total,
+
+                "correct":
+                    correct,
+
+                "wrong":
+                    wrong,
+
+                "unanswered":
+                    unanswered,
+
+                "percentage":
+                    percentage,
             }
         ), 200
 
@@ -415,7 +497,9 @@ def submit_quiz():
             {
                 "error":
                     "Quiz could not be submitted.",
-                "details": str(error),
+
+                "details":
+                    str(error),
             }
         ), 500
 
@@ -425,8 +509,12 @@ def submit_quiz():
             connection.close()
 
 
-@app.get("/images/questions/<path:filename>")
-def get_question_image(filename):
+@app.get(
+    "/images/questions/<path:filename>"
+)
+def get_question_image(
+    filename
+):
 
     try:
 
@@ -436,6 +524,7 @@ def get_question_image(filename):
                 {
                     "error":
                         "Question image directory not found.",
+
                     "path":
                         str(
                             QUESTIONS_IMAGE_DIR
@@ -460,7 +549,9 @@ def get_question_image(filename):
             {
                 "error":
                     "Image could not be loaded.",
-                "details": str(error),
+
+                "details":
+                    str(error),
             }
         ), 404
 
@@ -470,9 +561,12 @@ def health_check():
 
     return jsonify(
         {
-            "status": "ok",
+            "status":
+                "ok",
+
             "database_exists":
                 DATABASE_PATH.exists(),
+
             "images_directory_exists":
                 QUESTIONS_IMAGE_DIR.exists(),
         }
@@ -482,33 +576,10 @@ def health_check():
 @app.get("/")
 def home():
 
-    return jsonify(
-        {
-            "name":
-                "IQ Question API",
-
-            "status":
-                "running",
-
-            "endpoints":
-                {
-                    "questions":
-                        "/questions",
-
-                    "single_question":
-                        "/questions/<id>",
-
-                    "submit":
-                        "/submit",
-
-                    "images":
-                        "/images/questions/<filename>",
-
-                    "health":
-                        "/health",
-                },
-        }
-    ), 200
+    return send_from_directory(
+        FRONTEND_DIR,
+        "index.html"
+    )
 
 
 if __name__ == "__main__":
@@ -538,6 +609,16 @@ if __name__ == "__main__":
     print(
         f"Database exists: "
         f"{DATABASE_PATH.exists()}"
+    )
+
+    print(
+        f"Frontend: "
+        f"{FRONTEND_DIR}"
+    )
+
+    print(
+        f"Frontend exists: "
+        f"{FRONTEND_DIR.exists()}"
     )
 
     print(
