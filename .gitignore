@@ -1,0 +1,13 @@
+.venv/
+.idea/
+__pycache__/
+*.pyc
+
+
+pdf_raw_text.txt
+
+test.png
+test_questions.docx
+index_copy.txt
+
+*.pdf

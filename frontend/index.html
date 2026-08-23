@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate IQ Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+
+        <div>
+            <span class="eyebrow">ULTIMATE IQ TEST</span>
+            <h1>IQ Test</h1>
+        </div>
+
+        <div class="progress-wrapper">
+
+            <span id="progressText">
+                1 / 38
+            </span>
+
+            <div class="progress-bar">
+                <div id="progressBar"></div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="question-navigation-wrapper">
+
+        <div
+            id="questionNavigation"
+            class="question-navigation">
+        </div>
+
+    </div>
+
+
+    <main class="quiz-card">
+
+        <div class="question-header">
+
+            <span id="questionNumber">
+                Question 1
+            </span>
+
+        </div>
+
+
+        <div
+            id="questionText"
+            class="question-text">
+        </div>
+
+
+        <div
+            id="questionImageContainer"
+            class="question-image-container">
+
+            <img
+                id="questionImage"
+                class="question-image"
+                alt="Question">
+
+        </div>
+
+
+        <div
+            id="optionsContainer"
+            class="options-container">
+        </div>
+
+
+        <div class="navigation">
+
+            <button
+                id="previousButton"
+                class="nav-button secondary">
+
+                ← Previous
+
+            </button>
+
+
+            <button
+                id="nextButton"
+                class="nav-button primary">
+
+                Next →
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="loading"
+            class="loading hidden">
+
+            Loading...
+
+        </div>
+
+
+        <div
+            id="error"
+            class="error hidden">
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
