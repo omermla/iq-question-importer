@@ -1,8 +1,19 @@
+````
 # 🧠 IQ Question Importer
 
 A Python-based document processing and interactive quiz application for extracting IQ questions from multiple file formats, converting them into structured database records, preserving question images, and providing an interactive web-based testing experience.
 
 ---
+
+# 🚀 Live Demo
+
+Try the IQ Question Importer online:
+
+**Live Demo:** https://iq-question-importer.onrender.com
+
+The application is deployed on Render and provides the same interactive quiz experience as the local version.
+
+> **Note:** The free Render instance may spin down after inactivity. The first request after a period of inactivity can therefore take longer than usual.
 
 ## 📌 Project Overview
 
@@ -855,3 +866,4 @@ The current repository includes:
 # 📄 License
 
 This project was created as a software engineering assignment and demonstration project.
+````
