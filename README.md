@@ -1,4 +1,3 @@
-````
 # 🧠 IQ Question Importer
 
 A Python-based document processing and interactive quiz application for extracting IQ questions from multiple file formats, converting them into structured database records, preserving question images, and providing an interactive web-based testing experience.
@@ -822,16 +821,17 @@ Possible future improvements include:
 - User authentication
 - Persistent quiz history
 - Multiple quiz sessions
-- Online deployment
-- Public live demo
 
 ---
 
-# 👨‍💻 Author
+# 👨💻 Author
 
 ## Ömer Faruk Mila
 
 Software Engineering Student & Developer
+
+**Portfolio:**  
+https://omerfarukmila.com/
 
 **GitHub:**  
 https://github.com/omermla
@@ -865,4 +865,3 @@ The current repository includes:
 # 📄 License
 
 This project was created as a software engineering assignment and demonstration project.
-````
