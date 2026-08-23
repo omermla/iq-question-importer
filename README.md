@@ -9,8 +9,7 @@ A Python-based document processing and interactive quiz application for extracti
 
 Try the IQ Question Importer online:
 
-**Live Demo:** https://iq-question-importer.onrender.com
-
+**Live Demo:** [🚀 Open Live Demo](https://iq-question-importer.onrender.com)
 The application is deployed on Render and provides the same interactive quiz experience as the local version.
 
 > **Note:** The free Render instance may spin down after inactivity. The first request after a period of inactivity can therefore take longer than usual.
